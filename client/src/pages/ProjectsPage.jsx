@@ -97,30 +97,30 @@ export default function ProjectsPage() {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((p) => (
-          <Link key={p.id} to={`/projects/${p.id}`} className="card flex flex-col justify-between p-5 hover:border-indigo-300 transition-colors">
+          <Link key={p.id} to={`/projects/${p.id}`} className="card-gold flex flex-col justify-between p-5 hover:border-amber-400 transition-all">
             <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-indigo-600">{p.project_code}</span>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{p.status}</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-amber-700">{p.project_code}</span>
+                <span className="badge-gold">{p.status}</span>
               </div>
-              <h2 className="mt-2 text-base font-bold text-slate-900">{p.name}</h2>
-              <p className="mt-1 text-xs text-slate-500">{p.client_company || p.client_name} · {p.category || 'General'}</p>
+              <h2 className="mt-2 truncate text-base font-bold text-stone-900">{p.name}</h2>
+              <p className="mt-1 truncate text-xs text-stone-500">{p.client_company || p.client_name} · {p.category || 'General'}</p>
             </div>
 
             <div className="mt-4 space-y-3">
               <div>
                 <div className="mb-1 flex justify-between text-xs">
-                  <span className="text-slate-500">Progress</span>
-                  <span className="font-semibold text-slate-800">{p.progress || 0}%</span>
+                  <span className="text-stone-500">Progress</span>
+                  <span className="font-semibold text-stone-800">{p.progress || 0}%</span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-100">
-                  <div className="h-2 rounded-full bg-indigo-600" style={{ width: `${p.progress || 0}%` }} />
+                <div className="h-2 w-full rounded-full bg-stone-200">
+                  <div className="h-2 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500" style={{ width: `${p.progress || 0}%` }} />
                 </div>
               </div>
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
+              <div className="flex items-center justify-between border-t border-stone-200/70 pt-3 text-xs text-stone-500">
                 <span className="flex items-center gap-1"><Calendar size={13} /> {p.deadline || 'No deadline'}</span>
                 {canManage && p.agreed_revenue !== undefined && (
-                  <span className="font-semibold text-emerald-700">{sym}{Number(p.agreed_revenue).toLocaleString()}</span>
+                  <span className="font-bold text-emerald-700">{sym}{Number(p.agreed_revenue).toLocaleString()}</span>
                 )}
               </div>
             </div>

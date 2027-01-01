@@ -35,8 +35,9 @@ export default function RolesPage() {
         <p className="text-sm text-slate-500">Configure granular role-based access control and review system activity.</p>
       </div>
 
-      <div className="card overflow-x-auto p-4">
-        <table className="w-full text-left text-xs">
+      <div className="card overflow-hidden p-4">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[600px] text-left text-xs">
           <thead className="border-b bg-slate-50 uppercase text-slate-500">
             <tr>
               <th className="px-3 py-2.5">Permission</th>
@@ -65,6 +66,7 @@ export default function RolesPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       <div className="card p-5">

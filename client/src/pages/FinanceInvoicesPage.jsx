@@ -73,8 +73,9 @@ export default function FinanceInvoicesPage() {
         )}
       </div>
 
-      <div className="card overflow-x-auto">
-        <table className="w-full text-left text-sm">
+      <div className="card overflow-hidden">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[680px] text-left text-sm">
           <thead className="border-b bg-slate-50 text-xs font-semibold uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">Invoice #</th>
@@ -121,6 +122,7 @@ export default function FinanceInvoicesPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       <div className="card p-5">

@@ -50,8 +50,8 @@ export default function DashboardPage() {
           <p className="text-sm text-slate-500">Track your active projects, milestones, and deliverables.</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <KpiCard label="Active Projects" value={k.activeProjects} icon={FolderKanban} color="indigo" />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <KpiCard label="Active Projects" value={k.activeProjects} icon={FolderKanban} color="gold" />
           <KpiCard label="Completed Projects" value={k.completedProjects} icon={CheckCircle2} color="emerald" />
           <KpiCard label="Upcoming Milestones" value={k.upcomingMilestones} icon={Clock} color="amber" />
           <KpiCard label="Pending Approvals" value={k.pendingApprovals} icon={AlertCircle} color="rose" />
@@ -109,10 +109,10 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-bold text-slate-900">My Workspace</h1>
           <p className="text-sm text-slate-500">Your assigned projects, tasks, and upcoming deadlines.</p>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <KpiCard label="Assigned Projects" value={k.assignedProjects} icon={FolderKanban} color="indigo" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <KpiCard label="Assigned Projects" value={k.assignedProjects} icon={FolderKanban} color="gold" />
           <KpiCard label="Pending Tasks" value={k.pendingTasks} icon={Clock} color="amber" />
-          <KpiCard label="Due Today" value={k.dueToday} icon={Target} color="blue" />
+          <KpiCard label="Due Today" value={k.dueToday} icon={Target} color="obsidian" />
           <KpiCard label="Overdue Tasks" value={k.overdueTasks} icon={AlertCircle} color="rose" />
           <KpiCard label="Completed Tasks" value={k.completedTasks} icon={CheckCircle2} color="emerald" />
         </div>
@@ -168,48 +168,48 @@ export default function DashboardPage() {
       </div>
 
       {/* 10 KPI Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <KpiCard label="Total Leads" value={k.totalLeads} icon={Target} color="indigo" />
-        <KpiCard label="New Leads" value={k.newLeads} icon={Target} color="blue" />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <KpiCard label="Total Leads" value={k.totalLeads} icon={Target} color="gold" />
+        <KpiCard label="New Leads" value={k.newLeads} icon={Target} color="obsidian" />
         <KpiCard label="Converted Leads" value={k.convertedLeads} icon={CheckCircle2} color="emerald" />
-        <KpiCard label="Active Projects" value={k.activeProjects} icon={FolderKanban} color="indigo" />
+        <KpiCard label="Active Projects" value={k.activeProjects} icon={FolderKanban} color="gold" />
         <KpiCard label="Completed Projects" value={k.completedProjects} icon={CheckCircle2} color="emerald" />
-        <KpiCard label="Total Employees" value={k.totalEmployees} icon={Users} color="slate" />
+        <KpiCard label="Total Employees" value={k.totalEmployees} icon={Users} color="obsidian" />
         <KpiCard label="Total Revenue" value={`${sym}${k.totalRevenue.toLocaleString()}`} icon={DollarSign} color="emerald" />
         <KpiCard label="Total Expenses" value={`${sym}${k.totalExpenses.toLocaleString()}`} icon={DollarSign} color="rose" />
-        <KpiCard label="Net Profit" value={`${sym}${k.netProfit.toLocaleString()}`} icon={TrendingUp} color="indigo" />
+        <KpiCard label="Net Profit" value={`${sym}${k.netProfit.toLocaleString()}`} icon={TrendingUp} color="gold" />
         <KpiCard label="Outstanding" value={`${sym}${k.outstandingPayments.toLocaleString()}`} icon={AlertCircle} color="amber" />
       </div>
 
       {/* Charts */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="card p-5">
-          <h2 className="mb-4 text-base font-semibold text-slate-900">Revenue & Expenses</h2>
-          <div className="h-64">
+        <div className="card p-4 sm:p-5">
+          <h2 className="mb-4 text-base font-bold text-stone-900">Revenue & Expenses</h2>
+          <div className="h-64 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={financeChart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
                 <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                 <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
                 <Legend />
-                <Area type="monotone" dataKey="revenue" stroke="#10b981" fill="#10b98133" name="Revenue" />
-                <Area type="monotone" dataKey="expenses" stroke="#ef4444" fill="#ef444433" name="Expenses" />
+                <Area type="monotone" dataKey="revenue" stroke="#d97706" fill="#d9770633" name="Revenue" />
+                <Area type="monotone" dataKey="expenses" stroke="#1c1917" fill="#1c191722" name="Expenses" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="card p-5">
-          <h2 className="mb-4 text-base font-semibold text-slate-900">Lead Conversion Pipeline</h2>
-          <div className="h-64">
+        <div className="card p-4 sm:p-5">
+          <h2 className="mb-4 text-base font-bold text-stone-900">Lead Conversion Pipeline</h2>
+          <div className="h-64 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.leadPipeline}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#4f46e5" radius={[4, 4, 0, 0]} name="Leads" />
+                <Bar dataKey="count" fill="#d97706" radius={[6, 6, 0, 0]} name="Leads" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -287,24 +287,23 @@ export default function DashboardPage() {
   );
 }
 
-function KpiCard({ label, value, icon: Icon, color = 'indigo' }) {
+function KpiCard({ label, value, icon: Icon, color = 'gold' }) {
   const colors = {
-    indigo: 'bg-indigo-50 text-indigo-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    rose: 'bg-rose-50 text-rose-600',
-    amber: 'bg-amber-50 text-amber-600',
-    blue: 'bg-blue-50 text-blue-600',
-    slate: 'bg-slate-100 text-slate-600',
+    gold: 'bg-amber-100 text-amber-800 border border-amber-300/60',
+    emerald: 'bg-emerald-100 text-emerald-800',
+    rose: 'bg-rose-100 text-rose-800',
+    amber: 'bg-amber-50 text-amber-700',
+    obsidian: 'bg-obsidian-900 text-amber-400',
   };
   return (
-    <div className="card p-4">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">{label}</span>
-        <div className={`rounded-lg p-2 ${colors[color]}`}>
-          <Icon size={16} />
+    <div className="card-gold p-3.5 sm:p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate text-xs font-semibold text-stone-600">{label}</span>
+        <div className={`shrink-0 rounded-xl p-2 ${colors[color] || colors.gold}`}>
+          <Icon size={15} />
         </div>
       </div>
-      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
+      <p className="mt-2 truncate text-xl sm:text-2xl font-bold text-stone-900">{value}</p>
     </div>
   );
 }

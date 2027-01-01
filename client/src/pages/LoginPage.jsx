@@ -16,7 +16,7 @@ export default function LoginPage() {
   const { addToast } = useToastStore();
   const navigate = useNavigate();
 
-  const [mode, setMode] = useState('login'); // login | forgot | reset
+  const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('superadmin@worksphere.io');
   const [password, setPassword] = useState('Password123!');
   const [resetToken, setResetToken] = useState('');
@@ -46,9 +46,7 @@ export default function LoginPage() {
     try {
       const { data } = await api.post('/auth/forgot-password', { email });
       addToast(data.message);
-      if (data.resetTokenPreview) {
-        setResetToken(data.resetTokenPreview);
-      }
+      if (data.resetTokenPreview) setResetToken(data.resetTokenPreview);
       setMode('reset');
     } catch (err) {
       setError(err.response?.data?.error || 'Request failed');
@@ -73,20 +71,21 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-obsidian-950 p-4">
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amber-500/20 blur-3xl" />
+      <div className="relative w-full max-w-md rounded-3xl border border-amber-500/25 bg-white p-6 sm:p-8 shadow-2xl">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-lg font-extrabold text-obsidian-950 shadow-md shadow-amber-500/25">
             W
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">WorkSphere</h1>
-            <p className="text-xs text-slate-500">CRM & Project Management Platform</p>
+            <h1 className="text-xl font-bold text-stone-900">WorkSphere</h1>
+            <p className="text-xs font-medium text-amber-700">Executive CRM & Project Suite</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 border border-rose-200">
+          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
             {error}
           </div>
         )}
@@ -94,7 +93,7 @@ export default function LoginPage() {
         {mode === 'login' && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">Email Address</label>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">Email Address</label>
               <input
                 type="email"
                 required
@@ -105,7 +104,7 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">Password</label>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">Password</label>
               <input
                 type="password"
                 required
@@ -119,25 +118,25 @@ export default function LoginPage() {
             </button>
 
             <div className="flex items-center justify-between text-xs">
-              <button type="button" onClick={() => setMode('forgot')} className="text-indigo-600 hover:underline">
+              <button type="button" onClick={() => setMode('forgot')} className="font-medium text-amber-700 hover:underline">
                 Forgot password?
               </button>
             </div>
 
-            <div className="border-t border-slate-100 pt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="border-t border-stone-100 pt-4">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-stone-400">
                 Quick Demo Accounts (Password123!)
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {DEMO_ACCOUNTS.map((acc) => (
                   <button
                     key={acc.email}
                     type="button"
                     onClick={() => { setEmail(acc.email); setPassword('Password123!'); }}
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-left text-xs hover:bg-slate-50"
+                    className="rounded-xl border border-stone-200 px-3 py-2 text-left text-xs transition-colors hover:border-amber-400 hover:bg-amber-50/60"
                   >
-                    <p className="font-semibold text-slate-800">{acc.label}</p>
-                    <p className="truncate text-[11px] text-slate-500">{acc.email}</p>
+                    <p className="font-semibold text-stone-900">{acc.label}</p>
+                    <p className="truncate text-[11px] text-stone-500">{acc.email}</p>
                   </button>
                 ))}
               </div>
@@ -147,8 +146,8 @@ export default function LoginPage() {
 
         {mode === 'forgot' && (
           <form onSubmit={handleForgot} className="space-y-4">
-            <h2 className="text-base font-semibold text-slate-900">Reset your password</h2>
-            <p className="text-xs text-slate-500">Enter your email to generate a password reset token.</p>
+            <h2 className="text-base font-bold text-stone-900">Reset your password</h2>
+            <p className="text-xs text-stone-500">Enter your email to generate a password reset token.</p>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
             <button type="submit" disabled={loading} className="btn-primary w-full">
               {loading ? 'Sending...' : 'Request Reset Token'}
@@ -161,13 +160,13 @@ export default function LoginPage() {
 
         {mode === 'reset' && (
           <form onSubmit={handleReset} className="space-y-4">
-            <h2 className="text-base font-semibold text-slate-900">Set New Password</h2>
+            <h2 className="text-base font-bold text-stone-900">Set New Password</h2>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">Reset Token</label>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">Reset Token</label>
               <input type="text" required value={resetToken} onChange={(e) => setResetToken(e.target.value)} className="input" />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">New Password (min 8 chars)</label>
+              <label className="mb-1 block text-xs font-semibold text-stone-700">New Password (min 8 chars)</label>
               <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="input" />
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full">

@@ -7,7 +7,7 @@ import { Download } from 'lucide-react';
 import api from '../api/client';
 import { useAuthStore } from '../store/useAuthStore';
 
-const COLORS = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
+const COLORS = ['#d97706', '#1c1917', '#f59e0b', '#059669', '#92400e'];
 
 export default function FinanceAnalyticsPage() {
   const { settings } = useAuthStore();
@@ -46,12 +46,12 @@ export default function FinanceAnalyticsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <StatCard label="Total Revenue" value={`${sym}${s.totalRevenue.toLocaleString()}`} color="text-emerald-600" />
-        <StatCard label="Total Expenses" value={`${sym}${s.totalExpenses.toLocaleString()}`} color="text-rose-600" />
-        <StatCard label="Net Profit" value={`${sym}${s.netProfit.toLocaleString()}`} color="text-indigo-600" />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <StatCard label="Total Revenue" value={`${sym}${s.totalRevenue.toLocaleString()}`} color="text-emerald-700" />
+        <StatCard label="Total Expenses" value={`${sym}${s.totalExpenses.toLocaleString()}`} color="text-rose-700" />
+        <StatCard label="Net Profit" value={`${sym}${s.netProfit.toLocaleString()}`} color="text-amber-700" />
         <StatCard label="Outstanding Payments" value={`${sym}${s.outstandingPayments.toLocaleString()}`} color="text-amber-600" />
-        <StatCard label="Total Project Value" value={`${sym}${s.totalProjectValue.toLocaleString()}`} color="text-slate-900" />
+        <StatCard label="Total Project Value" value={`${sym}${s.totalProjectValue.toLocaleString()}`} color="text-stone-900" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -113,9 +113,9 @@ export default function FinanceAnalyticsPage() {
 
 function StatCard({ label, value, color }) {
   return (
-    <div className="card p-4">
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className={`mt-1 text-2xl font-bold ${color}`}>{value}</p>
+    <div className="card-gold p-3.5 sm:p-4">
+      <p className="truncate text-xs font-semibold text-stone-600">{label}</p>
+      <p className={`mt-1 truncate text-xl sm:text-2xl font-bold ${color}`}>{value}</p>
     </div>
   );
 }

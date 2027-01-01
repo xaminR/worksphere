@@ -75,8 +75,9 @@ export default function UsersPage({ mode = 'employees' }) {
         <button onClick={load} className="btn-secondary">Search</button>
       </div>
 
-      <div className="card overflow-x-auto">
-        <table className="w-full text-left text-sm">
+      <div className="card overflow-hidden">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="border-b bg-slate-50 text-xs font-semibold uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">Name</th>
@@ -134,6 +135,7 @@ export default function UsersPage({ mode = 'employees' }) {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {modalOpen && (
