@@ -100,7 +100,7 @@ export default function ProjectsPage() {
           <Link key={p.id} to={`/projects/${p.id}`} className="card-gold flex flex-col justify-between p-5 hover:border-amber-400 transition-all">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-amber-700">{p.project_code}</span>
+                <span className="text-xs font-bold text-amber-800">{p.project_code}</span>
                 <span className="badge-gold">{p.status}</span>
               </div>
               <h2 className="mt-2 truncate text-base font-bold text-stone-900">{p.name}</h2>
@@ -120,7 +120,7 @@ export default function ProjectsPage() {
               <div className="flex items-center justify-between border-t border-stone-200/70 pt-3 text-xs text-stone-500">
                 <span className="flex items-center gap-1"><Calendar size={13} /> {p.deadline || 'No deadline'}</span>
                 {canManage && p.agreed_revenue !== undefined && (
-                  <span className="font-bold text-emerald-700">{sym}{Number(p.agreed_revenue).toLocaleString()}</span>
+                  <span className="font-bold text-emerald-800">{sym}{Number(p.agreed_revenue).toLocaleString()}</span>
                 )}
               </div>
             </div>

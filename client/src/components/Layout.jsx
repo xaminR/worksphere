@@ -152,7 +152,7 @@ export default function Layout() {
           return (
             <div key={group.label}>
               {!collapsed && (
-                <p className="mb-1.5 px-3 text-[10px] font-bold tracking-widest text-amber-400/70">
+                <p className="mb-1.5 px-3 text-[10px] font-bold tracking-widest text-amber-300">
                   {group.label}
                 </p>
               )}
@@ -188,7 +188,7 @@ export default function Layout() {
             <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
               <Sparkles size={13} /> {user?.role_name}
             </p>
-            <p className="mt-0.5 truncate text-[11px] text-stone-400">{user?.email}</p>
+            <p className="mt-0.5 truncate text-[11px] text-stone-300">{user?.email}</p>
           </div>
         </div>
       )}
@@ -283,7 +283,7 @@ export default function Layout() {
               >
                 <Bell size={20} />
                 {unreadCount > 0 && (
-                  <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-600 text-[10px] font-bold text-white">
+                  <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-obsidian-950 border border-amber-400 text-[10px] font-bold text-amber-300">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -326,7 +326,7 @@ export default function Layout() {
                 </div>
                 <div className="hidden text-left sm:block">
                   <p className="text-xs font-semibold text-stone-900">{user?.name}</p>
-                  <p className="text-[11px] font-medium text-amber-700">{user?.role_name}</p>
+                  <p className="text-[11px] font-semibold text-amber-800">{user?.role_name}</p>
                 </div>
               </button>
               {profileOpen && (

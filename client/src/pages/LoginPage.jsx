@@ -80,7 +80,7 @@ export default function LoginPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-stone-900">WorkSphere</h1>
-            <p className="text-xs font-medium text-amber-700">Executive CRM & Project Suite</p>
+            <p className="text-xs font-semibold text-amber-800">Executive CRM & Project Suite</p>
           </div>
         </div>
 
@@ -118,13 +118,13 @@ export default function LoginPage() {
             </button>
 
             <div className="flex items-center justify-between text-xs">
-              <button type="button" onClick={() => setMode('forgot')} className="font-medium text-amber-700 hover:underline">
+              <button type="button" onClick={() => setMode('forgot')} className="font-semibold text-amber-800 hover:underline">
                 Forgot password?
               </button>
             </div>
 
             <div className="border-t border-stone-100 pt-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-stone-600">
                 Quick Demo Accounts (Password123!)
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

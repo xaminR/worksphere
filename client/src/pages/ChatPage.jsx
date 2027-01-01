@@ -145,9 +145,9 @@ export default function ChatPage() {
                           : 'bg-white border border-stone-200 text-stone-900'
                       }`}
                     >
-                      <div className="mb-1 flex items-center justify-between gap-4 text-[11px] opacity-75">
-                        <span className="font-semibold text-amber-500">{m.sender_name}</span>
-                        <span>{m.created_at}</span>
+                      <div className="mb-1 flex items-center justify-between gap-4 text-[11px]">
+                        <span className={`font-bold ${isMine ? 'text-amber-300' : 'text-amber-800'}`}>{m.sender_name}</span>
+                        <span className={isMine ? 'text-stone-300' : 'text-stone-600'}>{m.created_at}</span>
                       </div>
                       {m.reply_content && (
                         <div className="mb-1.5 rounded-lg bg-black/10 px-2.5 py-1 text-xs italic">
@@ -163,7 +163,7 @@ export default function ChatPage() {
                     </div>
                     <button
                       onClick={() => setReplyTo(m)}
-                      className="mt-1 flex items-center gap-1 text-[11px] text-stone-500 hover:text-amber-700"
+                      className="mt-1 flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-amber-800"
                     >
                       <Reply size={11} /> Reply
                     </button>

@@ -47,11 +47,11 @@ export default function FinanceAnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <StatCard label="Total Revenue" value={`${sym}${s.totalRevenue.toLocaleString()}`} color="text-emerald-700" />
-        <StatCard label="Total Expenses" value={`${sym}${s.totalExpenses.toLocaleString()}`} color="text-rose-700" />
-        <StatCard label="Net Profit" value={`${sym}${s.netProfit.toLocaleString()}`} color="text-amber-700" />
-        <StatCard label="Outstanding Payments" value={`${sym}${s.outstandingPayments.toLocaleString()}`} color="text-amber-600" />
-        <StatCard label="Total Project Value" value={`${sym}${s.totalProjectValue.toLocaleString()}`} color="text-stone-900" />
+        <StatCard label="Total Revenue" value={`${sym}${s.totalRevenue.toLocaleString()}`} color="text-emerald-800" />
+        <StatCard label="Total Expenses" value={`${sym}${s.totalExpenses.toLocaleString()}`} color="text-rose-800" />
+        <StatCard label="Net Profit" value={`${sym}${s.netProfit.toLocaleString()}`} color="text-amber-900" />
+        <StatCard label="Outstanding Payments" value={`${sym}${s.outstandingPayments.toLocaleString()}`} color="text-amber-800" />
+        <StatCard label="Total Project Value" value={`${sym}${s.totalProjectValue.toLocaleString()}`} color="text-stone-950" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

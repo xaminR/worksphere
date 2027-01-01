@@ -289,21 +289,21 @@ export default function DashboardPage() {
 
 function KpiCard({ label, value, icon: Icon, color = 'gold' }) {
   const colors = {
-    gold: 'bg-amber-100 text-amber-800 border border-amber-300/60',
-    emerald: 'bg-emerald-100 text-emerald-800',
-    rose: 'bg-rose-100 text-rose-800',
-    amber: 'bg-amber-50 text-amber-700',
-    obsidian: 'bg-obsidian-900 text-amber-400',
+    gold: 'bg-amber-200 text-amber-950 border border-amber-400',
+    emerald: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
+    rose: 'bg-rose-100 text-rose-900 border border-rose-300',
+    amber: 'bg-amber-100 text-amber-900 border border-amber-300',
+    obsidian: 'bg-obsidian-950 text-amber-300 border border-amber-500/40',
   };
   return (
     <div className="card-gold p-3.5 sm:p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-xs font-semibold text-stone-600">{label}</span>
+        <span className="truncate text-xs font-bold text-stone-700">{label}</span>
         <div className={`shrink-0 rounded-xl p-2 ${colors[color] || colors.gold}`}>
           <Icon size={15} />
         </div>
       </div>
-      <p className="mt-2 truncate text-xl sm:text-2xl font-bold text-stone-900">{value}</p>
+      <p className="mt-2 truncate text-xl sm:text-2xl font-extrabold text-stone-950">{value}</p>
     </div>
   );
 }
