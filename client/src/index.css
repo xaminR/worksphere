@@ -14,26 +14,28 @@
   }
 }
 
-.card {
-  @apply bg-white rounded-2xl border border-stone-200 shadow-sm min-w-0 text-stone-900;
-}
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-stone-200 shadow-sm min-w-0 text-stone-900;
+  }
 
-.card-gold {
-  @apply bg-gradient-to-br from-white via-amber-50/60 to-white rounded-2xl border border-amber-300/80 shadow-sm min-w-0 text-stone-900;
-}
+  .card-gold {
+    @apply bg-gradient-to-br from-white via-amber-50/60 to-white rounded-2xl border border-amber-300/80 shadow-sm min-w-0 text-stone-900;
+  }
 
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-400 to-yellow-400 px-4 py-2 text-sm font-bold text-obsidian-950 border border-amber-500 shadow-sm shadow-amber-500/20 hover:from-amber-500 hover:to-yellow-500 transition-all disabled:opacity-50 whitespace-nowrap;
-}
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-400 to-yellow-400 px-4 py-2 text-sm font-bold text-stone-950 border border-amber-500 shadow-sm shadow-amber-500/20 hover:from-amber-500 hover:to-yellow-500 transition-all disabled:opacity-50 whitespace-nowrap;
+  }
 
-.btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-900 hover:border-amber-500 hover:bg-amber-50 transition-all disabled:opacity-50 whitespace-nowrap;
-}
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-900 hover:border-amber-500 hover:bg-amber-50 transition-all disabled:opacity-50 whitespace-nowrap;
+  }
 
-.input {
-  @apply w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-500 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/30;
-}
+  .input {
+    @apply w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-500 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500/30;
+  }
 
-.badge-gold {
-  @apply inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950 border border-amber-400/80;
+  .badge-gold {
+    @apply inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950 border border-amber-400/80;
+  }
 }
