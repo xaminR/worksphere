@@ -6,8 +6,6 @@ module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   db: {
-    dialect: (process.env.DB_DIALECT || 'sqlite').toLowerCase(),
-    sqlitePath: process.env.SQLITE_PATH || path.resolve(__dirname, '../../data/worksphere.db'),
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',

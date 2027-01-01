@@ -48,12 +48,13 @@ io.on('connection', (socket) => {
 
 async function start() {
   try {
+    await db.initDatabase();
     await seedIfEmpty();
     server.listen(config.port, () => {
-      console.log(`WorkSphere server running on http://localhost:${config.port} (dialect: ${db.dialect()})`);
+      console.log(`WorkSphere server running on http://localhost:${config.port} (MySQL: ${config.db.host}:${config.db.port}/${config.db.database})`);
     });
   } catch (err) {
-    console.error('Failed to start server:', err);
+    console.error('Failed to start server. Is XAMPP MySQL running?', err.message);
     process.exit(1);
   }
 }

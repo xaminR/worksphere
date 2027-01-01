@@ -346,13 +346,14 @@ async function seedIfEmpty() {
 }
 
 if (require.main === module) {
-  seedIfEmpty()
+  db.initDatabase()
+    .then(() => seedIfEmpty())
     .then((seeded) => {
-      console.log(seeded ? 'WorkSphere database seeded successfully.' : 'Database already contains data; skipping seed.');
+      console.log(seeded ? 'WorkSphere MySQL database seeded successfully.' : 'Database already contains data; skipping seed.');
       process.exit(0);
     })
     .catch((err) => {
-      console.error('Seed failed:', err);
+      console.error('Seed failed:', err.message);
       process.exit(1);
     });
 }

@@ -1,41 +1,46 @@
-# WorkSphere — Centralized CRM & Project Management Platform
+# WorkSphere — CRM & Project Management Platform (XAMPP MySQL)
 
-WorkSphere is a full-stack three-tier CRM, Project Management, Financial Analytics, and Client Portal platform built with **React.js**, **Node.js + Express.js**, **Socket.io**, **Tailwind CSS**, and **MySQL** (with a zero-config `node:sqlite` local fallback for instant development and testing).
+A simple, clean three-tier web platform built with **React + Tailwind CSS** (`client/`), **Node.js + Express + Socket.io** (`server/`), and **MySQL (XAMPP)**.
 
-## Key Features
-- **Authentication & RBAC**: JWT + Refresh Tokens, bcrypt password hashing, password reset, and 4 primary roles (`Super Admin`, `Admin / Manager`, `Team Member`, `Client`) with configurable permission matrices and audit logs.
-- **CRM & Lead Management**: Lead CRUD, search & multi-filter, drag-and-drop Kanban sales pipeline (`@dnd-kit`), CSV/XLSX/XLS import with preview, column mapping, validation & duplicate detection, CSV/XLSX export, and one-click lead-to-client/project conversion retaining full lead history.
-- **Teams & Employees**: Team creation, leader assignment, employee workload metrics (assigned projects, pending/completed/overdue tasks), and non-destructive account deactivation.
-- **Projects, Tasks & Drag-and-Drop Timeline**: Client-linked projects, automatic progress calculation, task Kanban board, task dependencies with prerequisite warnings, interactive Gantt timeline (Daily/Weekly/Monthly/Quarterly) with drag-and-drop rescheduling, milestones, and file sharing.
-- **Budgets, Expenses & Financial Analytics**: 6-category project budget planning, expense tracking with receipt uploads and 75%/90%/100% threshold alerts, invoices & payments, net profit & outstanding calculations, Recharts analytics, and CSV/XLSX/PDF report exports.
-- **Client Portal & Real-time Chat**: Strict client data isolation, milestone approvals & revision requests, and real-time Socket.io project chat with separated **Internal Team** and **Client Visible** channels.
+## Simple Project Structure
+```text
+├── client/                  # React + Vite + Tailwind CSS frontend
+│   └── src/
+│       ├── api/             # Axios API client
+│       ├── components/      # Shared Layout & navigation
+│       ├── pages/           # Dashboard, CRM, Projects, Tasks, Timeline, Finance, Chat, Settings
+│       └── store/           # Zustand auth & toast stores
+├── server/                  # Node.js + Express + Socket.io backend
+│   ├── .env                 # Pre-configured for XAMPP MySQL (root / no password)
+│   └── src/
+│       ├── config/          # Environment config
+│       ├── db/              # MySQL pool, schema.mysql.sql, and seed.js
+│       ├── middleware/      # JWT auth, RBAC, Multer file uploads
+│       ├── routes/          # REST API endpoints
+│       └── utils/           # Progress, budget alerts & activity helpers
+└── package.json             # Root scripts
+```
 
-## Quick Start
+## Quick Start with XAMPP MySQL
 
-### 1. Install Dependencies
+### 1. Start MySQL in XAMPP
+Open **XAMPP Control Panel** and click **Start** next to **MySQL** (default: `127.0.0.1:3306`, user `root`, empty password).
+- The backend **automatically creates** the `worksphere` database, tables (`schema.mysql.sql`), and demo data (`seed.js`) on first startup!
+- *(Optional)* You can also import `server/src/db/schema.mysql.sql` manually via **phpMyAdmin** (`http://localhost/phpmyadmin`).
+
+### 2. Install Dependencies (first time only)
 ```bash
 npm --prefix server install
 npm --prefix client install
 ```
 
-### 2. Configure Database
-- **Local Zero-Config (default)**: Uses Node's built-in `node:sqlite` at `server/data/worksphere.db`.
-- **MySQL 8+**:
-  1. Run `server/src/db/schema.mysql.sql` against your MySQL database.
-  2. Copy `server/.env.example` to `server/.env` and set `DB_DIALECT=mysql` along with `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`.
-
-### 3. Run Development Servers
+### 3. Run the App
 ```bash
-# Terminal 1 - Backend API & Socket.io (port 5000)
+# Terminal 1 - Backend API & Socket.io (http://localhost:5000)
 npm run dev:server
 
-# Terminal 2 - React Frontend (port 5173)
+# Terminal 2 - React Frontend (http://localhost:5173)
 npm run dev:client
-```
-
-### 4. Run Automated Tests
-```bash
-npm run test:server
 ```
 
 ## Demo Accounts (Password: `Password123!`)
