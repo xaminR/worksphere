@@ -30,7 +30,7 @@ function DraggableGanttBar({ task, startOffsetDays, spanDays, colWidth }) {
       ? 'bg-emerald-600 text-white'
       : task.status === 'Blocked'
       ? 'bg-rose-600 text-white'
-      : 'bg-gradient-to-r from-amber-400 to-yellow-500 text-obsidian-950 font-bold border border-amber-600';
+      : 'bg-gradient-to-r from-amber-400 to-yellow-400 text-stone-950 font-bold border border-amber-500';
 
   return (
     <div
@@ -123,7 +123,7 @@ export default function TimelinePage() {
               <button
                 key={m}
                 onClick={() => setViewMode(m)}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold ${viewMode === m ? 'bg-amber-400 text-obsidian-950' : 'text-stone-700 hover:bg-amber-50'}`}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold ${viewMode === m ? 'bg-amber-400 text-stone-950' : 'text-stone-700 hover:bg-amber-50'}`}
               >
                 {m}
               </button>

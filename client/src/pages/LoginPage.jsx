@@ -72,11 +72,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-obsidian-950 p-4">
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#14110f] p-4">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amber-500/20 blur-3xl" />
       <div className="relative w-full max-w-md rounded-3xl border border-amber-500/25 bg-white p-6 sm:p-8 shadow-2xl">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-lg font-extrabold text-obsidian-950 shadow-md shadow-amber-500/25">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-lg font-extrabold text-stone-950 shadow-md">
             W
           </div>
           <div>

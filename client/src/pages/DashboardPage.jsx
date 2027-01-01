@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import api from '../api/client';
 import { useAuthStore } from '../store/useAuthStore';
+import { formatDate } from '../utils/format';
 
 export default function DashboardPage() {
   const { settings } = useAuthStore();
@@ -62,17 +63,17 @@ export default function DashboardPage() {
             <h2 className="mb-4 text-base font-semibold text-slate-900">My Projects</h2>
             <div className="space-y-3">
               {data.projects.map((p) => (
-                <Link key={p.id} to={`/projects/${p.id}`} className="block rounded-lg border border-slate-100 p-3 hover:bg-slate-50">
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium text-slate-900">{p.name}</span>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">{p.status}</span>
+                <Link key={p.id} to={`/projects/${p.id}`} className="block rounded-xl border border-stone-200 p-3.5 hover:border-amber-400 hover:bg-amber-50/40 transition-all">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-stone-900">{p.name}</span>
+                    <span className="badge-gold">{p.status}</span>
                   </div>
-                  <div className="mt-2 h-2 w-full rounded-full bg-slate-100">
-                    <div className="h-2 rounded-full bg-indigo-600" style={{ width: `${p.progress || 0}%` }} />
+                  <div className="mt-2.5 h-2 w-full rounded-full bg-stone-200">
+                    <div className="h-2 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500" style={{ width: `${p.progress || 0}%` }} />
                   </div>
-                  <div className="mt-1 flex justify-between text-xs text-slate-500">
+                  <div className="mt-1.5 flex justify-between text-xs font-medium text-stone-600">
                     <span>Progress: {p.progress || 0}%</span>
-                    <span>Deadline: {p.deadline || 'TBD'}</span>
+                    <span>Deadline: {formatDate(p.deadline)}</span>
                   </div>
                 </Link>
               ))}
@@ -80,15 +81,15 @@ export default function DashboardPage() {
           </div>
 
           <div className="card p-5">
-            <h2 className="mb-4 text-base font-semibold text-slate-900">Upcoming Milestones</h2>
+            <h2 className="mb-4 text-base font-bold text-stone-900">Upcoming Milestones</h2>
             <div className="space-y-3">
               {data.milestones.map((m) => (
-                <div key={m.id} className="flex items-center justify-between rounded-lg border border-slate-100 p-3">
+                <div key={m.id} className="flex items-center justify-between gap-2 rounded-xl border border-stone-200 p-3.5">
                   <div>
-                    <p className="text-sm font-medium text-slate-900">{m.title}</p>
-                    <p className="text-xs text-slate-500">{m.project_name} · Due {m.due_date}</p>
+                    <p className="text-sm font-bold text-stone-900">{m.title}</p>
+                    <p className="text-xs text-stone-600">{m.project_name} · Due {formatDate(m.due_date)}</p>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                  <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${m.client_approved ? 'bg-emerald-100 text-emerald-900' : 'badge-gold'}`}>
                     {m.client_approved ? 'Approved' : m.status}
                   </span>
                 </div>
@@ -293,7 +294,7 @@ function KpiCard({ label, value, icon: Icon, color = 'gold' }) {
     emerald: 'bg-emerald-100 text-emerald-900 border border-emerald-300',
     rose: 'bg-rose-100 text-rose-900 border border-rose-300',
     amber: 'bg-amber-100 text-amber-900 border border-amber-300',
-    obsidian: 'bg-obsidian-950 text-amber-300 border border-amber-500/40',
+    obsidian: 'bg-stone-950 text-amber-300 border border-amber-500/40',
   };
   return (
     <div className="card-gold p-3.5 sm:p-4">

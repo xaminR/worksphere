@@ -123,24 +123,24 @@ export default function Layout() {
   };
 
   const SidebarContent = () => (
-    <div className="flex h-full flex-col bg-obsidian-950 text-stone-200 border-r border-amber-500/20">
-      <div className="flex h-16 items-center justify-between border-b border-amber-500/15 px-4">
+    <div className="flex h-full flex-col bg-[#14110f] text-stone-200 border-r border-amber-500/25">
+      <div className="flex h-16 items-center justify-between border-b border-amber-500/20 px-4">
         {!collapsed && (
           <Link to="/" className="flex items-center gap-2.5 font-bold text-white min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-sm font-extrabold text-obsidian-950 shadow-md shadow-amber-500/20">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-sm font-extrabold text-stone-950 shadow-md">
               W
             </div>
-            <span className="truncate text-base tracking-tight text-amber-50">{settings?.company_name || 'WorkSphere'}</span>
+            <span className="truncate text-base tracking-tight text-amber-100">{settings?.company_name || 'WorkSphere'}</span>
           </Link>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="hidden rounded-lg p-1.5 text-stone-400 hover:bg-stone-800 hover:text-amber-300 lg:block"
+          className="hidden rounded-lg p-1.5 text-stone-300 hover:bg-stone-800 hover:text-amber-300 lg:block"
           title="Toggle Sidebar"
         >
           {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
         </button>
-        <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-stone-400 hover:text-amber-300 lg:hidden">
+        <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-stone-300 hover:text-amber-300 lg:hidden">
           <X size={20} />
         </button>
       </div>
@@ -152,7 +152,7 @@ export default function Layout() {
           return (
             <div key={group.label}>
               {!collapsed && (
-                <p className="mb-1.5 px-3 text-[10px] font-bold tracking-widest text-amber-300">
+                <p className="mb-1.5 px-3 text-[10px] font-bold tracking-widest text-amber-400">
                   {group.label}
                 </p>
               )}
@@ -165,10 +165,10 @@ export default function Layout() {
                       key={item.to}
                       to={item.to}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all ${
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all ${
                         active
-                          ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-obsidian-950 font-semibold shadow-md shadow-amber-500/20'
-                          : 'text-stone-300 hover:bg-stone-900 hover:text-amber-200'
+                          ? 'bg-gradient-to-r from-amber-400 to-yellow-400 text-stone-950 font-bold shadow-md'
+                          : 'text-stone-200 font-medium hover:bg-stone-800/80 hover:text-amber-200'
                       }`}
                     >
                       <Icon size={18} className="shrink-0" />
@@ -183,9 +183,9 @@ export default function Layout() {
       </nav>
 
       {!collapsed && (
-        <div className="border-t border-amber-500/15 p-3">
-          <div className="rounded-xl bg-gradient-to-r from-amber-500/15 to-yellow-500/10 border border-amber-500/25 px-3 py-2.5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+        <div className="border-t border-amber-500/20 p-3">
+          <div className="rounded-xl bg-stone-900 border border-amber-500/30 px-3 py-2.5">
+            <p className="flex items-center gap-1.5 text-xs font-bold text-amber-300">
               <Sparkles size={13} /> {user?.role_name}
             </p>
             <p className="mt-0.5 truncate text-[11px] text-stone-300">{user?.email}</p>
@@ -205,7 +205,7 @@ export default function Layout() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-obsidian-950/70 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="fixed inset-0 bg-stone-950/70 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <div className="relative z-10 w-64 max-w-[82vw]">
             <SidebarContent />
           </div>
@@ -283,7 +283,7 @@ export default function Layout() {
               >
                 <Bell size={20} />
                 {unreadCount > 0 && (
-                  <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-obsidian-950 border border-amber-400 text-[10px] font-bold text-amber-300">
+                  <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-stone-950 border border-amber-400 text-[10px] font-bold text-amber-300">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -321,7 +321,7 @@ export default function Layout() {
                 onClick={() => { setProfileOpen(!profileOpen); setNotifOpen(false); }}
                 className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-amber-50"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-xs font-bold text-obsidian-950">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-500 text-xs font-bold text-stone-950">
                   {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                 </div>
                 <div className="hidden text-left sm:block">
@@ -365,7 +365,7 @@ export default function Layout() {
             key={t.id}
             onClick={() => removeToast(t.id)}
             className={`cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-lg ${
-              t.type === 'error' ? 'bg-rose-600' : 'bg-obsidian-950 border border-amber-500/40 text-amber-100'
+              t.type === 'error' ? 'bg-rose-600' : 'bg-stone-950 border border-amber-500/40 text-amber-100'
             }`}
           >
             {t.message}

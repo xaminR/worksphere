@@ -88,7 +88,7 @@ export default function ChatPage() {
               onClick={() => selectChannel(ch, true)}
               className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs transition-all ${
                 activeChannel?.id === ch.id
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-obsidian-950 font-semibold shadow-sm'
+                  ? 'bg-gradient-to-r from-amber-400 to-yellow-400 text-stone-950 font-bold shadow-sm'
                   : 'text-stone-700 hover:bg-amber-50'
               }`}
             >
@@ -96,13 +96,13 @@ export default function ChatPage() {
                 {ch.channel_type === 'internal' ? <Lock size={14} className="shrink-0" /> : <Globe size={14} className="shrink-0" />}
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{ch.project_name}</p>
-                  <p className={`text-[10px] ${activeChannel?.id === ch.id ? 'text-obsidian-900' : 'text-stone-500'}`}>
+                  <p className={`text-[10px] ${activeChannel?.id === ch.id ? 'text-stone-900' : 'text-stone-600'}`}>
                     {ch.channel_type === 'internal' ? 'Internal Team Only' : 'Client Visible'}
                   </p>
                 </div>
               </div>
               {ch.unread_count > 0 && (
-                <span className="shrink-0 rounded-full bg-obsidian-950 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                <span className="shrink-0 rounded-full bg-stone-950 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
                   {ch.unread_count}
                 </span>
               )}
@@ -141,7 +141,7 @@ export default function ChatPage() {
                     <div
                       className={`max-w-[85%] sm:max-w-lg rounded-2xl px-4 py-2.5 text-sm shadow-sm ${
                         isMine
-                          ? 'bg-obsidian-950 text-amber-50 border border-amber-500/30'
+                          ? 'bg-[#14110f] text-amber-50 border border-amber-500/30'
                           : 'bg-white border border-stone-200 text-stone-900'
                       }`}
                     >
