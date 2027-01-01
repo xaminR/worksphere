@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Search, Calendar, Users } from 'lucide-react';
+import { Plus, Search, Calendar, FolderKanban } from 'lucide-react';
 import api from '../api/client';
 import { useAuthStore } from '../store/useAuthStore';
 import { useToastStore } from '../store/useToastStore';
@@ -63,7 +63,8 @@ export default function ProjectsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-stone-900">
+            <FolderKanban size={22} className="text-amber-700" />
             {user?.role_slug === 'client' ? 'My Projects' : 'Projects'}
           </h1>
           <p className="text-sm text-slate-500">Track delivery, progress, milestones, and team assignments.</p>

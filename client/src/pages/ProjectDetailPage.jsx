@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Upload, CheckCircle2, MessageSquare, Plus, AlertTriangle } from 'lucide-react';
+import { Upload, CheckCircle2, MessageSquare, Plus, AlertTriangle, CheckSquare, Flag, FileText, Users } from 'lucide-react';
 import api from '../api/client';
 import { useAuthStore } from '../store/useAuthStore';
 import { useToastStore } from '../store/useToastStore';
@@ -67,14 +67,14 @@ export default function ProjectDetailPage() {
       <div className="card p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="text-xs font-semibold text-indigo-600">{project.project_code}</span>
+            <span className="text-xs font-bold text-amber-800">{project.project_code}</span>
             <h1 className="text-2xl font-bold text-slate-900">{project.name}</h1>
             <p className="mt-1 text-sm text-slate-600">{project.description}</p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
               <span>Client: <strong className="text-slate-800">{project.client_company || project.client_name}</strong></span>
               <span>Manager: <strong className="text-slate-800">{project.manager_name || 'N/A'}</strong></span>
               <span>Timeline: <strong className="text-slate-800">{project.start_date || 'TBD'} → {project.deadline || 'TBD'}</strong></span>
-              <span>Status: <strong className="text-indigo-700">{project.status}</strong></span>
+              <span>Status: <strong className="text-amber-800">{project.status}</strong></span>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -87,8 +87,8 @@ export default function ProjectDetailPage() {
             <span>Overall Progress</span>
             <span>{project.progress || 0}%</span>
           </div>
-          <div className="h-2.5 w-full rounded-full bg-slate-100">
-            <div className="h-2.5 rounded-full bg-indigo-600" style={{ width: `${project.progress || 0}%` }} />
+          <div className="h-2.5 w-full rounded-full bg-stone-200">
+            <div className="h-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500" style={{ width: `${project.progress || 0}%` }} />
           </div>
         </div>
       </div>
@@ -119,17 +119,20 @@ export default function ProjectDetailPage() {
         {/* Tasks */}
         <div className="card p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold">Tasks ({tasks.length})</h2>
-            {!isClient && <Link to="/tasks" className="text-xs text-indigo-600 hover:underline">Manage in Task Board</Link>}
+            <h2 className="flex items-center gap-2 text-base font-bold"><CheckSquare size={17} className="text-amber-700" /> Tasks ({tasks.length})</h2>
+            {!isClient && <Link to="/tasks" className="text-xs font-semibold text-amber-800 hover:underline">Manage in Task Board</Link>}
           </div>
           <div className="space-y-2.5 max-h-80 overflow-y-auto">
             {tasks.map((t) => (
-              <div key={t.id} className="flex items-center justify-between rounded-lg border border-slate-100 p-3 text-sm">
+              <div key={t.id} className="flex items-center justify-between rounded-xl border border-stone-200 p-3 text-sm">
                 <div>
-                  <p className="font-medium text-slate-900">{t.title}</p>
-                  <p className="text-xs text-slate-500">{t.assigned_name || 'Unassigned'} · Due {t.due_date || 'N/A'}</p>
+                  <p className="flex items-center gap-1.5 font-semibold text-stone-900">
+                    {t.status === 'Blocked' && <AlertTriangle size={14} className="text-rose-600 shrink-0" />}
+                    {t.title}
+                  </p>
+                  <p className="text-xs text-stone-600">{t.assigned_name || 'Unassigned'} · Due {t.due_date || 'N/A'}</p>
                 </div>
-                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium">{t.status}</span>
+                <span className="badge-gold">{t.status}</span>
               </div>
             ))}
           </div>
@@ -137,7 +140,7 @@ export default function ProjectDetailPage() {
 
         {/* Milestones */}
         <div className="card p-5 space-y-4">
-          <h2 className="text-base font-semibold">Milestones</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold"><Flag size={17} className="text-amber-700" /> Milestones</h2>
           <div className="space-y-2.5">
             {milestones.map((m) => (
               <div key={m.id} className="flex items-center justify-between rounded-lg border border-slate-100 p-3">
@@ -171,7 +174,7 @@ export default function ProjectDetailPage() {
         {/* Files & Team */}
         <div className="card p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold">Shared Files & Deliverables</h2>
+            <h2 className="flex items-center gap-2 text-base font-bold"><FileText size={17} className="text-amber-700" /> Shared Files & Deliverables</h2>
             <label className="btn-secondary cursor-pointer py-1.5 px-3 text-xs">
               <Upload size={14} /> Upload
               <input type="file" onChange={handleFileUpload} className="hidden" />
@@ -187,7 +190,7 @@ export default function ProjectDetailPage() {
             {!files.length && <p className="text-xs text-slate-500">No files uploaded yet.</p>}
           </div>
 
-          <h3 className="pt-2 text-sm font-semibold">Project Team</h3>
+          <h3 className="flex items-center gap-2 pt-2 text-sm font-bold"><Users size={15} className="text-amber-700" /> Project Team</h3>
           <div className="flex flex-wrap gap-2">
             {members.map((m) => (
               <span key={m.id} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">

@@ -156,8 +156,8 @@ export default function ChatPage() {
                       )}
                       <p className="whitespace-pre-wrap break-words">{m.content}</p>
                       {m.attachments?.map((att) => (
-                        <a key={att.id} href={att.file_url} target="_blank" rel="noreferrer" className="mt-1.5 block text-xs underline text-amber-500">
-                          📎 {att.file_name}
+                        <a key={att.id} href={att.file_url} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-xs underline text-amber-400">
+                          <Paperclip size={12} /> {att.file_name}
                         </a>
                       ))}
                     </div>

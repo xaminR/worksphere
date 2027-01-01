@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { DndContext, useDraggable, useDroppable, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { addDays, format, parseISO, differenceInDays } from 'date-fns';
+import { DndContext, useDraggable, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { addDays, format, parseISO, differenceInDays, isValid } from 'date-fns';
+import { CalendarRange, Flag } from 'lucide-react';
 import api from '../api/client';
 import { useAuthStore } from '../store/useAuthStore';
 import { useToastStore } from '../store/useToastStore';
+
+function safeParseDate(value, fallback = new Date()) {
+  if (!value) return fallback;
+  const parsed = parseISO(String(value));
+  return isValid(parsed) ? parsed : fallback;
+}
 
 function DraggableGanttBar({ task, startOffsetDays, spanDays, colWidth }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
@@ -20,10 +27,10 @@ function DraggableGanttBar({ task, startOffsetDays, spanDays, colWidth }) {
 
   const color =
     task.status === 'Completed'
-      ? 'bg-emerald-500'
+      ? 'bg-emerald-600 text-white'
       : task.status === 'Blocked'
-      ? 'bg-rose-500'
-      : 'bg-indigo-600';
+      ? 'bg-rose-600 text-white'
+      : 'bg-gradient-to-r from-amber-400 to-yellow-500 text-obsidian-950 font-bold border border-amber-600';
 
   return (
     <div
@@ -32,7 +39,7 @@ function DraggableGanttBar({ task, startOffsetDays, spanDays, colWidth }) {
       {...listeners}
       {...attributes}
       title={`${task.title} (${task.start_date || '?'} → ${task.due_date || '?'})`}
-      className={`absolute top-1.5 flex h-7 cursor-ew-resize items-center rounded-md px-2 text-xs font-medium text-white shadow-sm ${color}`}
+      className={`absolute top-1.5 flex h-7 cursor-ew-resize items-center rounded-md px-2 text-xs shadow-sm ${color}`}
     >
       <span className="truncate">{task.title}</span>
     </div>
@@ -70,8 +77,7 @@ export default function TimelinePage() {
   }, [selectedProject]);
 
   const colWidth = viewMode === 'Daily' ? 56 : viewMode === 'Weekly' ? 36 : viewMode === 'Monthly' ? 24 : 14;
-  const baseDateStr = timeline?.project?.start_date || new Date().toISOString().slice(0, 10);
-  const baseDate = parseISO(baseDateStr);
+  const baseDate = safeParseDate(timeline?.project?.start_date, new Date());
   const totalDays = viewMode === 'Quarterly' ? 90 : 45;
   const days = Array.from({ length: totalDays }, (_, i) => addDays(baseDate, i));
 
@@ -87,8 +93,8 @@ export default function TimelinePage() {
     const task = timeline?.tasks?.find((t) => t.id === taskId);
     if (!task) return;
 
-    const curStart = task.start_date ? parseISO(task.start_date) : baseDate;
-    const curEnd = task.due_date ? parseISO(task.due_date) : addDays(curStart, 3);
+    const curStart = safeParseDate(task.start_date, baseDate);
+    const curEnd = safeParseDate(task.due_date, addDays(curStart, 3));
     const nextStart = format(addDays(curStart, shiftDays), 'yyyy-MM-dd');
     const nextEnd = format(addDays(curEnd, shiftDays), 'yyyy-MM-dd');
 
@@ -105,19 +111,19 @@ export default function TimelinePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Project Timeline & Gantt Chart</h1>
-          <p className="text-sm text-slate-500">Drag task bars horizontally to reschedule dates in the database.</p>
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-stone-900"><CalendarRange size={22} className="text-amber-700" /> Project Timeline & Gantt Chart</h1>
+          <p className="text-sm text-stone-600">Drag task bars horizontally to reschedule dates in the database.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select value={selectedProject} onChange={(e) => setSelectedProject(e.target.value)} className="input w-64">
+          <select value={selectedProject} onChange={(e) => setSelectedProject(e.target.value)} className="input w-full sm:w-64">
             {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
-          <div className="flex rounded-lg border border-slate-200 bg-white p-0.5">
+          <div className="flex rounded-xl border border-stone-200 bg-white p-0.5">
             {['Daily', 'Weekly', 'Monthly', 'Quarterly'].map((m) => (
               <button
                 key={m}
                 onClick={() => setViewMode(m)}
-                className={`rounded-md px-3 py-1 text-xs font-medium ${viewMode === m ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-50'}`}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold ${viewMode === m ? 'bg-amber-400 text-obsidian-950' : 'text-stone-700 hover:bg-amber-50'}`}
               >
                 {m}
               </button>
@@ -145,8 +151,8 @@ export default function TimelinePage() {
               {/* Task Rows */}
               <div className="divide-y divide-slate-100">
                 {timeline.tasks.map((t) => {
-                  const sDate = t.start_date ? parseISO(t.start_date) : baseDate;
-                  const eDate = t.due_date ? parseISO(t.due_date) : addDays(sDate, 3);
+                  const sDate = safeParseDate(t.start_date, baseDate);
+                  const eDate = safeParseDate(t.due_date, addDays(sDate, 3));
                   const startOffset = differenceInDays(sDate, baseDate);
                   const span = Math.max(1, differenceInDays(eDate, sDate) + 1);
                   return (
@@ -172,8 +178,8 @@ export default function TimelinePage() {
 
           {/* Milestones */}
           {timeline.milestones?.length > 0 && (
-            <div className="mt-6 border-t border-slate-200 pt-4">
-              <h3 className="mb-2 text-xs font-bold uppercase text-slate-500">Project Milestones</h3>
+            <div className="mt-6 border-t border-stone-200 pt-4">
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase text-stone-600"><Flag size={13} className="text-amber-700" /> Project Milestones</h3>
               <div className="flex flex-wrap gap-3">
                 {timeline.milestones.map((m) => (
                   <div key={m.id} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Mail, Lock, LogIn, KeyRound, ShieldCheck } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import { useToastStore } from '../store/useToastStore';
 import api from '../api/client';
@@ -94,27 +95,33 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="mb-1 block text-xs font-semibold text-stone-700">Email Address</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="input"
-                placeholder="you@company.com"
-              />
+              <div className="relative">
+                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="input pl-10"
+                  placeholder="you@company.com"
+                />
+              </div>
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-stone-700">Password</label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="input"
-              />
+              <div className="relative">
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500" />
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="input pl-10"
+                />
+              </div>
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-              {loading ? 'Signing in...' : 'Sign In'}
+              <LogIn size={16} /> {loading ? 'Signing in...' : 'Sign In'}
             </button>
 
             <div className="flex items-center justify-between text-xs">
@@ -124,8 +131,8 @@ export default function LoginPage() {
             </div>
 
             <div className="border-t border-stone-100 pt-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-stone-600">
-                Quick Demo Accounts (Password123!)
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-600">
+                <ShieldCheck size={13} className="text-amber-700" /> Quick Demo Accounts (Password123!)
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {DEMO_ACCOUNTS.map((acc) => (
@@ -150,7 +157,7 @@ export default function LoginPage() {
             <p className="text-xs text-stone-500">Enter your email to generate a password reset token.</p>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
             <button type="submit" disabled={loading} className="btn-primary w-full">
-              {loading ? 'Sending...' : 'Request Reset Token'}
+              <KeyRound size={15} /> {loading ? 'Sending...' : 'Request Reset Token'}
             </button>
             <button type="button" onClick={() => setMode('login')} className="btn-secondary w-full">
               Back to Sign In
